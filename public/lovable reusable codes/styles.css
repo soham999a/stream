@@ -1,0 +1,118 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-rule: var(--rule);
+  --color-iq: var(--iq);
+  --color-eq: var(--eq);
+  --color-sq: var(--sq);
+  --color-aq: var(--aq);
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0.25rem;
+
+  /* Premium institutional dark — graphite, ink, parchment accent */
+  --background: oklch(0.16 0.005 260);
+  --foreground: oklch(0.96 0.005 90);
+  --surface: oklch(0.19 0.005 260);
+  --surface-elevated: oklch(0.22 0.006 260);
+
+  --card: oklch(0.19 0.005 260);
+  --card-foreground: oklch(0.96 0.005 90);
+  --popover: oklch(0.20 0.005 260);
+  --popover-foreground: oklch(0.96 0.005 90);
+
+  --primary: oklch(0.96 0.005 90);
+  --primary-foreground: oklch(0.16 0.005 260);
+
+  --secondary: oklch(0.26 0.006 260);
+  --secondary-foreground: oklch(0.92 0.005 90);
+
+  --muted: oklch(0.24 0.005 260);
+  --muted-foreground: oklch(0.62 0.008 260);
+
+  --accent: oklch(0.78 0.10 70);          /* warm parchment / ochre */
+  --accent-foreground: oklch(0.16 0.005 260);
+
+  --destructive: oklch(0.58 0.18 25);
+  --destructive-foreground: oklch(0.98 0 0);
+
+  --border: oklch(0.28 0.006 260);
+  --border-strong: oklch(0.36 0.008 260);
+  --rule: oklch(0.32 0.006 260);
+  --input: oklch(0.28 0.006 260);
+  --ring: oklch(0.78 0.10 70);
+
+  /* Quotient hues — restrained, distinguishable */
+  --iq: oklch(0.78 0.10 70);     /* ochre */
+  --eq: oklch(0.72 0.08 25);     /* clay */
+  --sq: oklch(0.70 0.06 200);    /* slate-cyan */
+  --aq: oklch(0.74 0.07 145);    /* moss */
+}
+
+.dark {
+  --background: oklch(0.16 0.005 260);
+  --foreground: oklch(0.96 0.005 90);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { font-feature-settings: "ss01", "cv11"; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-display);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: var(--accent); color: var(--accent-foreground); }
+}
+
+@utility rule-t { border-top: 1px solid var(--color-rule); }
+@utility rule-b { border-bottom: 1px solid var(--color-rule); }
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+@utility serif-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
